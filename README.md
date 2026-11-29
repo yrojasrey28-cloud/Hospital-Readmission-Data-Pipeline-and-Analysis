@@ -20,14 +20,14 @@ Medicare reduces payments to hospitals with higher-than-expected 30-day readmiss
    of 50+ hospitals). Example: CABG, 61.8% above 1.0 vs 46.0% for non-profit private
    (avg ratio 1.035 vs 0.994). Also 58.6% vs 45.4% for HF and 56.0% vs 45.5% for PN.
    The gap is modest: 0.004 to 0.041 in average ratio.
-4. **The gap holds within states.** In FL, CA and TX, Proprietary hospitals average higher
+4. **The gap holds in 3 of the 4 states with enough data** In FL, CA and TX, Proprietary hospitals average higher
    than non-profit private (gaps of 0.041, 0.033, 0.017). TN reverses (-0.013, 22 vs 18
    hospitals). Only 4 states had 15+ hospitals of each type.
 5. **Geography matters.** Among states with 50+ hospitals, NJ (1.027), FL (1.022) and IL
    (1.018) are highest, WI (0.981) lowest. 22 of 51 states have under 30 hospitals and
    are not ranked.
-6. **Missing data differs by group.** Tribal (81.5%), Physician (77.4%) and Federal
-   (71.7%) lose most rows to missing ratios. Proprietary loses 43.6% vs 29.9% for non-profit
+6. **Missing data differs by group.** Tribal (81.5% of rows; 9 hospitals), Physician (77.4%; 70 hospitals) and Federal
+   (71.7%; 23 hospitals) lose most rows to missing ratios. Proprietary loses 43.6% vs 29.9% for non-profit
    private. Suppressed rows average lower in 8 of 9 groups, but the Proprietary ranking
    holds with or without them.
 

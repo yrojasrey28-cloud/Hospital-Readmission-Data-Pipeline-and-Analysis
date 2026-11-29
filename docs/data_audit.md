@@ -24,7 +24,7 @@ The two files were released about six months apart. Hospital ownership and type 
 | 6 | Each measure covers a different set of hospitals | CABG 878 hospitals vs pneumonia 2,715 | Analyze per measure; document any hospital-level threshold | Averaging across measures mixes populations |
 | 7 | Only acute care hospitals are in the program | All 3,035 matched hospitals are Acute Care Hospitals | Describe results as acute care hospitals only | Prevents overgeneralizing |
 | 8 | 20 hospitals have no General Information match | 120 rows (0.65%), 39 usable | Left join, flag `in_general_info = False`, ownership "Unknown"; exclude only from ownership comparisons | Nothing silently dropped |
-| 9 | Some ownership groups are very small | Tribal 9, Federal 23 matched hospitals | Always report n; no conclusions for groups under 30 | Small groups give unstable results |
+| 9 | Some ownership groups are very small | Program-wide: Tribal 9, Federal 23, Government-State 45, Physician 70 matched hospitals. Per measure, with a ratio, these drop further | Always report n. Groups with fewer than 50 hospitals with a ratio in a given measure are flagged "low n" and not used for conclusions. State results use three tiers: 50+, 30-49 (caution), under 30 (not ranked) |Small groups give unstable results, and the per-measure count is what the average is actually based on |
 | 10 | Ratio equals predicted / expected | Max absolute difference 6.5e-5 across 11,720 rows | Add as an assertion in the cleaning script | A check in code protects every rerun |
 
 ## 3. Readmissions file
