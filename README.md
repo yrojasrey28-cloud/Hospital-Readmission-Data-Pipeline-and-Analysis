@@ -58,6 +58,7 @@ Hospital-Readmission-Penalties/
     ├── clean_data.py         # Audits, cleans, and joins raw datasets
     ├── load_db.py            # Builds and verifies the SQLite database
     └── run_queries.py        # Executes SQL queries and exports result tables
+```
 
 * **`docs/data_audit.md`**: Initial data profiling of 18,330 hospital-measure records across 6 clinical conditions, missingness rules, and analytical guardrails.
 * **`src/clean_data.py`**: Joins the two CMS datasets, preserves leading zeros on 6-digit `facility_id` codes (559 IDs), and flags suppressed readmission counts (`counts_suppressed`) without dropping valid ratios.
