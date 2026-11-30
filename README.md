@@ -4,7 +4,7 @@
 Medicare reduces payments to hospitals with higher-than-expected 30-day readmission rates, making excess readmissions a direct financial risk for acute care hospitals. This project uses public Centers for Medicare & Medicaid Services (CMS) data to examine which hospital ownership types, states, and clinical conditions carry the highest excess readmission ratios (`excess_readmission_ratio > 1.0`, used as a proxy for payment penalty exposure). The goal is to recommend where a hospital quality team should focus improvement efforts first.
 
 ## Data Sources
-* **HRRP Readmissions Data & Hospital General Information (CMS):** Public datasets covering the measurement window from **July 1, 2021 – June 30, 2024** *(update to match your exact audit dates if different)*.
+* **HRRP Readmissions Data & Hospital General Information (CMS):** Public datasets covering the measurement window from **July 1, 2021 – June 30, 2024**.
 
 ## Findings
 
@@ -23,7 +23,7 @@ Medicare reduces payments to hospitals with higher-than-expected 30-day readmiss
 4. **The gap holds in 3 of the 4 states with enough data** In FL, CA and TX, Proprietary hospitals average higher
    than non-profit private (gaps of 0.041, 0.033, 0.017). TN reverses (-0.013, 22 vs 18
    hospitals). Only 4 states had 15+ hospitals of each type.
-5. **Geography matters.** Among states with 50+ hospitals, NJ (1.027), FL (1.022) and IL
+5. **Geography matters.** Among states with 50+ hospitals with 3+ usable measures, NJ (1.027), FL (1.022) and IL
    (1.018) are highest, WI (0.981) lowest. 22 of 51 states have under 30 hospitals and
    are not ranked.
 6. **Missing data differs by group.** Tribal (81.5% of rows; 9 hospitals), Physician (77.4%; 70 hospitals) and Federal
@@ -37,10 +37,32 @@ Proprietary gaps of 13.2 and 10.5 points. CABG and HIP-KNEE look worse but need 
 volume check first.
 
 ## Repository Structure & Pipeline
+
+```text
+Hospital-Readmission-Penalties/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── data/
+│   ├── raw/                  # Unmodified CMS CSV files (gitignored)
+│   │   └── README.md
+│   └── processed/            # Generated SQLite DB, cleaned table, and query outputs (gitignored)
+│       └── README.md
+├── docs/
+│   └── data_audit.md         # Full data audit log and cleaning decisions
+├── notebooks/
+│   └── 01_data_audit.ipynb   # Exploratory profiling that led to the audit
+├── sql/
+│   └── queries.sql           # Analytical SQL queries
+└── src/
+    ├── clean_data.py         # Audits, cleans, and joins raw datasets
+    ├── load_db.py            # Builds and verifies the SQLite database
+    └── run_queries.py        # Executes SQL queries and exports result tables
+
 * **`docs/data_audit.md`**: Initial data profiling of 18,330 hospital-measure records across 6 clinical conditions, missingness rules, and analytical guardrails.
-* **`src/clean_data.py`**: Joins the two CMS datasets, preserves leading zeros on 6-digit `facility_id` codes (559 IDs), and flags suppressed discharge counts (`counts_suppressed`) without dropping valid ratios.
+* **`src/clean_data.py`**: Joins the two CMS datasets, preserves leading zeros on 6-digit `facility_id` codes (559 IDs), and flags suppressed readmission counts (`counts_suppressed`) without dropping valid ratios.
 * **`src/load_db.py`**: Loads the cleaned dataset into a local SQLite database (`data/processed/hrrp.db`) with explicit `PRIMARY KEY` and `CHECK` constraints, plus post-load type and row-count verification.
-* **`sql/queries.sql` & `src/run_queries.py`**: *(In Progress)* Analytical queries evaluating penalty exposure across conditions, ownership types, and states.
+* **`sql/queries.sql` & `src/run_queries.py`**: Analytical queries evaluating penalty exposure across conditions, ownership types, and states.
 
 ## How to Run
 From the project root directory, run the pipeline in order to rebuild the local SQLite database:
@@ -51,11 +73,16 @@ python src/clean_data.py
 
 # 2. Build and verify the SQLite database
 python src/load_db.py 
+
+#3. Run the SQL analysis queries
+python src/run_queries.py
+- Prints query results to the terminal and save output table to data/processed/query_results/
 ```
 
 ## Limitations & Analytical Guardrails
 * **Snapshot Timing Mismatch:** Hospital General Information reflects a later snapshot than the readmissions measurement window, so a small number of hospitals may have changed ownership or operating status in between.
 * **Proxy Metric:** The excess_readmission_ratio (predicted divided by expected readmissions) serves as a proxy for Medicare payment penalty exposure rather than the exact dollar penalty.
-* **Small Sample & Waiver Rules:** Groups with fewer than 50 hospitals are flagged to avoid drawing conclusions from noisy samples, and Maryland hospitals are evaluated separately due to Maryland's Medicare payment waiver.
+* **Small Sample:** Groups with fewer than 50 hospitals are flagged to avoid drawing conclusions from noisy samples.
+* **Maryland Waiver Rule** Maryland hospitals may be exempt from HRRP payment adjustments, so they are labeled in the state results but not excluded from any analysis. Maryland ranks low (avg ratio 0.986), so it does not drive any conclusion.
 * **Date Window** one reporting window (2021-07 to 2024-06)
-* **Query Results** Results cover only hospitals with a reported ratio, and these are associations, not causes (no adjustment for hospital size or patient mix).
+* **Query Results** Results cover only hospitals with a reported ratio, and these are associations, not causes (no adjustment for hospital size or patient mix). In addition, state results use hospitals with at least 3 usable measures (2,392 of 3,055), so state counts are smaller than program totals.

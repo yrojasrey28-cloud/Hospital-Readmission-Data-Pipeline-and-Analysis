@@ -103,7 +103,7 @@ Of the 6,610 rows with no ratio, 48% are footnote 1, 49% footnote 5, and 3% foot
 | Government, federal | 23 |
 | Tribal | 9 |
 
-Groups under 30 hospitals (federal, tribal) are not used for conclusions.
+Hospital counts above describe the program. Analysis n is smaller because it counts only hospitals with a ratio for each measure. Groups under 50 hospitals per measure (Tribal, Federal, Physician, Government-State) are flagged and not used for conclusions.
 
 ## 5. Join audit
 
@@ -140,12 +140,12 @@ General Information lists all Medicare-registered hospitals. The program covers 
 - The two files were released at different times (see section 1).
 - 36% of hospital-measure rows have no ratio, so results describe hospitals with reportable data. Half of the missing rows are "not available," and the reason is unknown.
 - The excess readmission ratio is a proxy for penalty exposure. It is not the payment penalty itself.
-- Maryland hospitals may be waived from payment adjustments under the program. **TODO:** check Maryland rows in the file.
+- Maryland hospitals may be waived from payment adjustments under the program.
 
-## 7. Open items
+## 7. Resolved
 
-- [ ] Footnote 7 rows: check the discharge values.
-- [ ] Confirm ratio, predicted, and expected rates are missing on the same rows.
-- [ ] Confirm release and download dates, and add the footnote source URL.
-- [ ] Check Maryland hospitals in the data.
-- [ ] Explain (or label unexplained) the 17 unmatched hospitals and the 13 acute care hospitals outside US territories.
+-  Footnote 7 (section 3c): all 205 rows have 0 discharges (a true zero, not missing).
+-  Confirm ratio, predicted, and expected rates are missing on the same rows.
+-  Maryland (sections 6 and 7): 43 hospitals, 258 rows, 195 with a ratio. Check off the open items.
+-  Unexplained: Confirm release and download dates, and add the footnote source URL.
+-  Uunexplained: The 17 unmatched hospitals and the 13 acute care hospitals outside US territories.
