@@ -56,7 +56,7 @@ Hospital-Readmission-Penalties/
 │   └── data_audit.md         # Full data audit log and cleaning decisions
 ├── notebooks/
 │   └── 01_data_audit.ipynb   # Exploratory profiling that led to the audit
-    └── dashboard.png          # Visualization
+    └── dashboard.png         # Visualization
 ├── sql/
 │   └── queries.sql           # Analytical SQL queries
 └── src/
