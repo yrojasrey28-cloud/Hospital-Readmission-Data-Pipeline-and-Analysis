@@ -3,6 +3,10 @@
 ## Project Overview
 Medicare reduces payments to hospitals with higher-than-expected 30-day readmission rates, making excess readmissions a direct financial risk for acute care hospitals. This project uses public Centers for Medicare & Medicaid Services (CMS) data to examine which hospital ownership types, states, and clinical conditions carry the highest excess readmission ratios (`excess_readmission_ratio > 1.0`, used as a proxy for payment penalty exposure). The goal is to recommend where a hospital quality team should focus improvement efforts first.
 
+## Dashboard 
+Explore the interactive version on[Tableau Public](https://public.tableau.com/app/profile/yadira.rojas.reynoso/viz/Hospital_Readmission_yr/WhereDoExcessReadmissionsConcentrate?publish=yes) (built from 'data/processed/query_results/').
+
+![Where Do Excess Readmissions Concentrate?](docs/dashboard.png)
 ## Data Sources
 * **HRRP Readmissions Data & Hospital General Information (CMS):** Public datasets covering the measurement window from **July 1, 2021 – June 30, 2024**.
 
@@ -52,6 +56,7 @@ Hospital-Readmission-Penalties/
 │   └── data_audit.md         # Full data audit log and cleaning decisions
 ├── notebooks/
 │   └── 01_data_audit.ipynb   # Exploratory profiling that led to the audit
+   └── dashboard.png          # Visualization
 ├── sql/
 │   └── queries.sql           # Analytical SQL queries
 └── src/
